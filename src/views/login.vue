@@ -2,7 +2,9 @@
     <div class="container">
         <div class="title">
             <div class="back-home">
-                <el-icon><Back /></el-icon>
+                <el-icon>
+                    <Back />
+                </el-icon>
                 <span>返回首页</span>
             </div>
             <div class="title-text">
@@ -11,17 +13,13 @@
             </div>
         </div>
         <div class="form-container">
-            <el-form
-                :model="formData"
-                :rules="rules"
-                ref="ruleFormRef"
-                label-position="top"
-            >
+            <el-form :model="formData" :rules="rules" ref="ruleFormRef" label-position="top">
                 <el-form-item label="用户名和邮箱" prop="username">
                     <el-input v-model="formData.username" size="large" placeholder="请输入用户名"></el-input>
                 </el-form-item>
                 <el-form-item label="密码" prop="password">
-                    <el-input v-model="formData.password" size="large" placeholder="请输入密码" type="password" show-password></el-input>
+                    <el-input v-model="formData.password" size="large" placeholder="请输入密码" type="password"
+                        show-password></el-input>
                 </el-form-item>
                 <el-button class="btn" type="primary" size="large" @click="submitForm(ruleFormRef)">登录</el-button>
             </el-form>
@@ -33,7 +31,7 @@
 </template>
 <script setup>
 import { ref, reactive } from 'vue'
-import { login } from '@/api/admin' 
+import { login } from '@/api/admin'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -54,22 +52,22 @@ const rules = reactive({
 
 // 登录
 const submitForm = async (formEl) => {
-    if(!formEl) return
-    await formEl.validate((valid,fields)=>{
-        if(valid){       
-            login(formData).then(data=>{   
+    if (!formEl) return
+    await formEl.validate((valid, fields) => {
+        if (valid) {
+            login(formData).then(data => {
                 // 判断token是否存在
-                if(!data.token){
-                   return console.error("登陆失败")
+                if (!data.token) {
+                    return console.error("登陆失败")
                 }
                 // 登录成功，保存token和用户信息
-                localStorage.setItem('token',data.token)
-                localStorage.setItem('userInfo',JSON.stringify(data.userInfo))
+                localStorage.setItem('token', data.token)
+                localStorage.setItem('userInfo', JSON.stringify(data.userInfo))
                 // 根据用户角色决定跳转路径
-                if(data.userInfo.userType === 2){
+                if (data.userInfo.userType === 2) {
                     router.push('/back/dashboard')
-                }else{
-                    router.push()
+                } else {
+                    router.push('/')
                 }
 
             })
@@ -81,29 +79,36 @@ const submitForm = async (formEl) => {
 <style lang="scss" scoped>
 .container {
     width: 384px;
+
     .title {
         .back-home {
             margin-bottom: 60px;
         }
+
         .title-text {
             text-align: center;
-            h2{
+
+            h2 {
                 font-size: 36px;
                 margin-bottom: 10px;
             }
-            p{
+
+            p {
                 font-size: 18px;
                 color: #6b7280;
             }
         }
     }
-    .form-container{
-        margin-top:30px;
-        .btn{
+
+    .form-container {
+        margin-top: 30px;
+
+        .btn {
             margin-top: 40px;
             width: 100%;
         }
-        .footer{
+
+        .footer {
             padding: 30px;
             text-align: center;
         }

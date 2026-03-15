@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import BackendLayout from '@/components/BackendLayout.vue'
 import AuthLayout from '@/components/AuthLayout.vue'
+import FrontendLayout from '@/components/FrontendLayout.vue'
 
 const backendRoutes = [
     {
@@ -41,34 +42,64 @@ const backendRoutes = [
                 }
             }
         ]
+    },
+    {
+        path: '/auth',
+        component: AuthLayout,
+        children: [
+            {
+                path: "login",
+                component: () => import('@/views/login.vue'),
+                meta: {
+                    title: '登录'
+                }
+            },
+            {
+                path: "register",
+                component: () => import('@/views/register.vue'),
+                meta: {
+                    title: '注册'
+                }
+            },
+        ]
+    }
+]
+
+
+const frontendRoutes = [
+    {
+        path: '/',
+        component: FrontendLayout,
+        children: [
+            {
+                path: "",
+                component: () => import('@/views/home.vue')
+            },
+            {
+                path: "consultation",
+                component: () => import('@/views/consultation.vue'),
+            },
+            {
+                path: "emotion-diary",
+                component: () => import('@/views/emotionDiary.vue'),
+            },
+            {
+                path: "knowledge",
+                component: () => import('@/views/frontendKnowledge.vue'),
+            },
+            {
+                path: "knowledge/article/:id",
+                component: () => import('@/views/articleDetail.vue'),
+                props: true
+            }
+
+        ]
     }
 ]
 
 const router = createRouter({
     history: createWebHistory(),
-    routes: [
-        ...backendRoutes,
-        {
-            path: '/auth',
-            component: AuthLayout,
-            children: [
-                {
-                    path: "login",
-                    component: () => import('@/views/login.vue'),
-                    meta: {
-                        title: '登录'
-                    }
-                },
-                {
-                    path: "register",
-                    component: () => import('@/views/register.vue'),
-                    meta: {
-                        title: '注册'
-                    }
-                },
-            ]
-        }
-    ]
+    routes: [...backendRoutes, ...frontendRoutes,]
 })
 
 // 路由前置守卫
@@ -85,7 +116,12 @@ router.beforeEach((to, form, next) => {
                 next({ path: '/back/dashboard' })
             }
         } else if (userInfo.userType === 1) {
-            // 如果是普通用户，跳转到普通用户首页
+            // 如果是普通用户，跳转到普通用户首页，只能访问前台路由
+            if (to.path.startsWith('/back') || to.path.startsWith('/auth')) {
+                next('/')
+            } else {
+                next()
+            }
 
         }
     } else {

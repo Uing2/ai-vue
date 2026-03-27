@@ -48,7 +48,7 @@
                         </div>
                     </div>
                     <!-- 治愈行动 -->
-                    <div class="healing-actions" v-if="currentEmotion.improvementSuggestions.length > 0">
+                    <div class="healing-actions" v-if="currentEmotion.improvementSuggestions?.length > 0">
                         <div class="actions-title">治愈小行动</div>
                         <div class="actions-list">
                             <div v-for="action in currentEmotion.improvementSuggestions" :key="action"
